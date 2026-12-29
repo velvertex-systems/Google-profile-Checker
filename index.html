@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Google Business Profile Checker | Key2Biz Free Business Tools</title>
+  <meta name="description"
+    content="Check your Google Business Profile listing information and keep your business details up to date.">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0b1650;
+      --blue: #2a32c4;
+      --gold: #ffc93c;
+      --lav: #f1f1ff;
+      --line: #e1e2f5;
+      --text: #161d45;
+      --muted: #565d7e;
+      --ok: #15803d;
+      --warn: #b45309;
+      --google: #3b7ded
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      color: var(--text);
+      background: #fff;
+      line-height: 1.55
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    [hidden] {
+      display: none !important
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--google);
+      outline-offset: 2px
+    }
+
+    .wrap {
+      width: min(1180px, 100% - 32px);
+      margin-inline: auto
+    }
+
+    svg.i {
+      width: 20px;
+      height: 20px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex: none
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 0;
+      border-radius: 10px;
+      padding: 12px 20px;
+      font: 700 .9rem inherit;
+      font-family: inherit;
+      cursor: pointer
+    }
+
+    .gold {
+      background: var(--gold);
+      color: var(--navy)
+    }
+
+    .navy {
+      background: var(--blue);
+      color: #fff
+    }
+
+    .ghost {
+      background: var(--lav);
+      color: var(--blue)
+    }
+
+    header {
+      background: var(--navy);
+      color: #fff
+    }
+
+    .bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 76px;
+      flex-wrap: wrap
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.35rem;
+      line-height: 1.1
+    }
+
+    .logo b {
+      color: var(--gold)
+    }
+
+    .logo small {
+      display: block;
+      font-size: .7rem;
+      font-weight: 500
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+      font-size: .86rem;
+      font-weight: 600
+    }
+
+    nav a:hover {
+      color: var(--gold)
+    }
+
+    .menu {
+      display: none;
+      background: none;
+      border: 0;
+      color: #fff;
+      padding: 8px;
+      cursor: pointer
+    }
+
+    .hero {
+      background: linear-gradient(110deg, #fff 40%, var(--lav));
+      padding-bottom: 64px
+    }
+
+    .crumbs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      list-style: none;
+      padding: 16px 0;
+      font-size: .8rem;
+      font-weight: 600
+    }
+
+    .crumbs li+li::before {
+      content: ">";
+      margin-right: 6px;
+      color: var(--muted)
+    }
+
+    .crumbs [aria-current] {
+      color: var(--blue)
+    }
+
+    .cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: center
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 4.6vw, 3.5rem);
+      line-height: 1.08;
+      color: var(--navy);
+      letter-spacing: -.02em
+    }
+
+    .lead {
+      font-size: 1.1rem;
+      margin-top: 14px;
+      max-width: 32em
+    }
+
+    .rule {
+      width: 56px;
+      height: 5px;
+      background: var(--gold);
+      border-radius: 4px;
+      margin: 18px 0
+    }
+
+    .support {
+      color: var(--muted);
+      max-width: 34em
+    }
+
+    .art {
+      width: 100%;
+      height: auto;
+      font-family: inherit
+    }
+
+    .panel {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: 0 8px 24px #0b16500f
+    }
+
+    .search {
+      position: relative;
+      margin-top: -36px;
+      padding: 20px
+    }
+
+    .search label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 8px
+    }
+
+    .row {
+      display: flex;
+      gap: 12px
+    }
+
+    .field {
+      flex: 1;
+      position: relative;
+      min-width: 0
+    }
+
+    .field svg {
+      position: absolute;
+      left: 14px;
+      top: 15px;
+      color: var(--muted)
+    }
+
+    .field input {
+      width: 100%;
+      height: 50px;
+      padding: 0 14px 0 44px;
+      border: 1.5px solid var(--line);
+      border-radius: 10px;
+      font: inherit
+    }
+
+    .field input[aria-invalid=true] {
+      border-color: #c62828
+    }
+
+    .err {
+      color: #c62828;
+      font-size: .85rem;
+      font-weight: 600;
+      margin-top: 8px
+    }
+
+    .hint {
+      font-size: .8rem;
+      color: var(--muted);
+      margin-top: 8px
+    }
+
+    #area {
+      margin-block: 24px;
+      min-height: 180px
+    }
+
+    .state {
+      text-align: center;
+      padding: 40px 20px
+    }
+
+    .state svg {
+      width: 40px;
+      height: 40px;
+      color: var(--blue)
+    }
+
+    .state p {
+      color: var(--muted);
+      margin: 6px 0 14px
+    }
+
+    .spin {
+      width: 40px;
+      height: 40px;
+      margin: 0 auto 12px;
+      border: 4px solid var(--line);
+      border-top-color: var(--blue);
+      border-radius: 50%;
+      animation: spin .8s linear infinite
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg)
+      }
+    }
+
+    .fade {
+      animation: fade .35s ease
+    }
+
+    @keyframes fade {
+      from {
+        opacity: 0;
+        transform: translateY(8px)
+      }
+    }
+
+    .demo {
+      background: #fff6d6;
+      border: 1px dashed #d49a00;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: .86rem;
+      margin-bottom: 14px;
+      overflow-wrap: anywhere
+    }
+
+    .summary {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 22px;
+      align-items: center;
+      padding: 18px 22px;
+      margin-bottom: 14px
+    }
+
+    .score {
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: var(--blue);
+      line-height: 1
+    }
+
+    .score small {
+      font-size: .9rem;
+      color: var(--muted)
+    }
+
+    progress {
+      width: 100%;
+      height: 10px;
+      border: 0;
+      border-radius: 9px;
+      overflow: hidden;
+      background: var(--line)
+    }
+
+    progress::-webkit-progress-bar {
+      background: var(--line)
+    }
+
+    progress::-webkit-progress-value {
+      background: var(--blue)
+    }
+
+    progress::-moz-progress-bar {
+      background: var(--blue)
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.6fr 1.15fr .85fr;
+      gap: 14px;
+      align-items: stretch
+    }
+
+    .card {
+      padding: 20px;
+      min-width: 0
+    }
+
+    h2 {
+      font-size: 1.1rem;
+      color: var(--blue);
+      margin-bottom: 14px
+    }
+
+    .profile {
+      display: grid;
+      grid-template-columns: 130px 1fr;
+      gap: 16px
+    }
+
+    .side {
+      text-align: center
+    }
+
+    .side>svg {
+      width: 100%;
+      height: auto
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #e3f6e9;
+      color: var(--ok);
+      border-radius: 99px;
+      padding: 6px 10px;
+      font-size: .78rem;
+      font-weight: 700
+    }
+
+    dl div {
+      display: grid;
+      grid-template-columns: 105px 1fr;
+      gap: 8px;
+      padding: 5px 0;
+      font-size: .83rem
+    }
+
+    dt {
+      color: var(--muted)
+    }
+
+    dd {
+      font-weight: 700;
+      overflow-wrap: anywhere
+    }
+
+    .profile .btn {
+      margin-top: 12px
+    }
+
+    details {
+      border-bottom: 1px solid var(--line);
+      padding: 9px 0;
+      font-size: .86rem
+    }
+
+    summary {
+      display: flex;
+      gap: 10px;
+      cursor: pointer;
+      list-style: none;
+      font-weight: 600
+    }
+
+    summary::-webkit-details-marker {
+      display: none
+    }
+
+    details p {
+      margin: 6px 0 0 30px;
+      color: var(--muted)
+    }
+
+    .ok svg {
+      color: var(--ok)
+    }
+
+    .warn svg {
+      color: var(--warn)
+    }
+
+    .tips {
+      background: var(--lav)
+    }
+
+    .tips ul {
+      padding-left: 18px;
+      font-size: .86rem
+    }
+
+    .tips li {
+      margin-bottom: 10px
+    }
+
+    .note {
+      font-size: .8rem;
+      color: var(--muted);
+      margin-top: 12px
+    }
+
+    .cta {
+      background: var(--navy);
+      color: #fff;
+      padding: 28px 0;
+      margin-top: 32px
+    }
+
+    .cta .wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap
+    }
+
+    .cta h2 {
+      color: #fff;
+      margin: 0;
+      font-size: 1.4rem
+    }
+
+    .cta p {
+      font-size: .9rem
+    }
+
+    @media(max-width:1020px) {
+      .menu {
+        display: block
+      }
+
+      nav,
+      .bar>.btn {
+        display: none;
+        width: 100%
+      }
+
+      .open nav {
+        display: flex;
+        flex-direction: column;
+        gap: 14px
+      }
+
+      .open .bar>.btn {
+        display: flex;
+        margin-bottom: 16px
+      }
+
+      .grid {
+        grid-template-columns: 1fr 1fr
+      }
+
+      .grid>:first-child {
+        grid-column: 1/-1
+      }
+    }
+
+    @media(max-width:700px) {
+
+      .cols,
+      .grid,
+      .summary {
+        grid-template-columns: 1fr
+      }
+
+      .row {
+        flex-direction: column
+      }
+
+      .field {
+        flex: none
+      }
+
+      .profile {
+        grid-template-columns: 1fr
+      }
+
+      .side>svg {
+        max-width: 150px;
+        display: block;
+        margin: auto
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      .fade {
+        animation: none
+      }
+
+      .spin {
+        animation-duration: 2s
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <svg hidden>
+    <symbol id="chart" viewBox="0 0 40 40">
+      <path fill="#4d8dff" d="M4 25h7v12H4zM16 19h7v18h-7zM28 13h7v24h-7z" />
+      <path fill="none" stroke="#ffc93c" stroke-width="3" d="M3 19 30 4m-9 0h9v8" />
+    </symbol>
+    <symbol id="shop" viewBox="0 0 120 110">
+      <path fill="#3b7ded" d="M12 42h96v62a5 5 0 0 1-5 5H17a5 5 0 0 1-5-5z" />
+      <path fill="#1f5fd0" d="M18 4h84l14 36H4z" />
+      <path fill="#8ab4ff" d="M36 4h16l-3 36H24zM68 4h16l12 36H71z" />
+      <path fill="#5b96f5"
+        d="M4 40h28a14 14 0 0 1-28 0m28 0h28a14 14 0 0 1-28 0m28 0h28a14 14 0 0 1-28 0m28 0h28a14 14 0 0 1-28 0" /><text
+        x="78" y="96" text-anchor="middle" font-size="40" font-weight="800" fill="#fff">G</text>
+    </symbol>
+    <symbol id="search" viewBox="0 0 24 24">
+      <circle cx="11" cy="11" r="7" />
+      <path d="m20 20-4-4" />
+    </symbol>
+    <symbol id="check" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="10" />
+      <path d="m8 12 3 3 5-6" />
+    </symbol>
+    <symbol id="alert" viewBox="0 0 24 24">
+      <path d="M12 3 2 21h20zM12 10v5m0 3v.01" />
+    </symbol>
+  </svg>
+
+  <header id="header">
+    <div class="wrap bar">
+      <a class="logo" href="#"><svg width="40" height="40" aria-hidden="true">
+          <use href="#chart" />
+        </svg><span>KEY<b>2</b>BIZ<small>Free Business Tools</small></span></a>
+      <button class="menu" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="i"
+          viewBox="0 0 24 24">
+          <path d="M3 6h18M3 12h18M3 18h18" />
+        </svg></button>
+      <nav id="nav" aria-label="Main"><a href="#">Home</a><a href="#">Services</a><a href="#">Portfolio</a><a
+          href="#">Pricing</a><a href="#">Resources</a><a href="#">About Us</a><a href="#">Contact</a></nav>
+      <a class="btn gold" href="#">Book a Consultation</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <nav aria-label="Breadcrumb" style="display:block">
+          <ol class="crumbs">
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Resources</a></li>
+            <li><a href="#">Free Business Tools</a></li>
+            <li aria-current="page">Google Business Profile Checker</li>
+          </ol>
+        </nav>
+        <div class="cols">
+          <div>
+            <h1>Google Business Profile Checker</h1>
+            <p class="lead">Check your Google Business Profile listing information and ensure your business details are
+              up to date.</p>
+            <div class="rule"></div>
+            <p class="support">Nearby customers often decide from your listing alone. Accurate details help them find
+              you, trust you and get in touch.</p>
+          </div>
+          <svg class="art" viewBox="0 0 520 310" role="img" aria-label="Illustration of a business listing card">
+            <circle cx="290" cy="155" r="150" fill="#e4e4ff" />
+            <circle cx="480" cy="45" r="24" fill="#ffe7a3" />
+            <rect x="115" y="55" width="370" height="200" rx="18" fill="#fff" stroke="#e1e2f5" />
+            <use href="#shop" x="135" y="80" width="130" height="120" />
+            <circle cx="315" cy="100" r="24" fill="#eef3ff" /><text x="315" y="111" text-anchor="middle" font-size="32"
+              font-weight="800" fill="#3b7ded">G</text>
+            <g fill="#161d45" font-weight="700"><text x="290" y="150" font-size="17">Your Business Name</text><text
+                x="290" y="172" font-size="12" fill="#565d7e">Category, City</text></g>
+            <text x="290" y="201" font-size="22" fill="#f4b400">★★★★★</text>
+            <path d="M140 224h320M140 238h210" stroke="#e1e2f5" stroke-width="7" stroke-linecap="round" />
+            <g fill="#fff" stroke="#d5d7f5">
+              <rect x="60" y="25" width="70" height="70" rx="16" />
+              <rect x="30" y="125" width="70" height="70" rx="16" />
+              <rect x="75" y="220" width="70" height="70" rx="16" />
+            </g>
+            <path d="M95 42c-20 0-19 24 0 38 19-14 20-38 0-38z" fill="#ea4335" />
+            <circle cx="95" cy="59" r="6" fill="#fff" />
+            <path d="M47 160h9v18h-9zm15-12h9v30h-9zm15-10h9v40h-9z" fill="#3b7ded" />
+            <path d="m110 234 20 7v13q-3 16-20 23-17-7-20-23v-13z" fill="#1e9e50" />
+            <path d="m101 255 7 7 12-13" fill="none" stroke="#fff" stroke-width="4" />
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <form class="panel search" id="form" novalidate>
+        <label for="query">Enter Business Name or Google Maps URL</label>
+        <div class="row">
+          <div class="field"><svg class="i" aria-hidden="true">
+              <use href="#search" />
+            </svg><input id="query" placeholder="Enter Business Name or Google Maps URL" autocomplete="off"
+              aria-describedby="error"></div>
+          <button class="btn navy" id="submit"><svg class="i" viewBox="0 0 24 24">
+              <use href="#search" />
+            </svg><span>Check Profile</span></button>
+        </div>
+        <p class="err" id="error" role="alert" hidden></p>
+        <p class="hint">Demo mode: results are sample data, not a live Google lookup. Type “not found” to preview that
+          state.</p>
+      </form>
+
+      <section id="area" aria-live="polite">
+        <div class="panel state fade" id="empty"><svg class="i">
+            <use href="#search" />
+          </svg>
+          <h2>No profile checked yet</h2>
+          <p>Enter a business name or Maps link above to see a sample report.</p>
+        </div>
+        <div class="panel state" id="loading" hidden>
+          <div class="spin"></div>
+          <p>Preparing your report…</p>
+        </div>
+        <div class="panel state fade" id="fail" hidden><svg class="i">
+            <use href="#alert" />
+          </svg>
+          <h2 id="failTitle"></h2>
+          <p id="failText"></p><button class="btn navy" data-reset>Search again</button>
+        </div>
+
+        <div id="results" class="fade" tabindex="-1" hidden>
+          <p class="demo" id="demoNote"></p>
+          <div class="panel summary">
+            <div>
+              <div class="score"><span id="score"></span><small>/100</small></div><strong>Optimization score</strong>
+            </div>
+            <div><strong>Profile completeness: <span id="pct"></span></strong><progress id="progress" max="100"
+                aria-label="Profile completeness"></progress>
+              <p id="brief" style="font-size:.85rem;color:var(--muted)"></p>
+            </div>
+            <button class="btn ghost" data-reset>Search again</button>
+          </div>
+          <div class="grid">
+            <article class="panel card">
+              <h2>Business profile information</h2>
+              <div class="profile">
+                <div class="side"><svg viewBox="0 0 120 110" aria-hidden="true">
+                    <use href="#shop" />
+                  </svg><span class="badge"><svg class="i">
+                      <use href="#check" />
+                    </svg>Profile Found</span></div>
+                <div>
+                  <dl id="info"></dl><a class="btn ghost" id="maps" target="_blank" rel="noopener noreferrer">Open
+                    Google Maps</a>
+                </div>
+              </div>
+            </article>
+            <article class="panel card">
+              <h2>Key insights</h2>
+              <div id="insights"></div>
+            </article>
+            <article class="panel card tips">
+              <h2>Quick tips</h2>
+              <ul>
+                <li>Add high-quality photos of your business.</li>
+                <li>Keep your business hours up to date.</li>
+                <li>Respond to customer reviews.</li>
+                <li>Add relevant services and products.</li>
+                <li>Complete all available business profile fields.</li>
+              </ul>
+            </article>
+          </div>
+          <p class="note">The score is an illustrative Key2Biz estimate, not a Google rating or ranking measure.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="cta">
+    <div class="wrap">
+      <div class="logo"><svg width="40" height="40" aria-hidden="true">
+          <use href="#chart" />
+        </svg><span>KEY<b>2</b>BIZ<small>Free Business Tools</small></span></div>
+      <div>
+        <h2>Improve Your Google Presence</h2>
+        <p>Keep your business profile optimized to attract more local customers.</p>
+      </div>
+      <a class="btn gold" href="#">Explore More Tools</a>
+    </div>
+  </footer>
+
+  <script>
+    'use strict';
+    // Set to your backend URL (e.g. '/api/profile') to leave demo mode.
+    // Expected: GET ?q=... returns { found, profile } shaped like DEMO_PROFILE.
+    const API_ENDPOINT = "http://127.0.0.1:8000/api/profile";
+
+    const DEMO_PROFILE = {
+      name: 'KEY2BIZ', category: 'Digital Marketing',
+      address: '123 Business Park, Mumbai – 400001',
+      phone: '+91 98765 43210', website: 'https://key2biz.com',
+      rating: 4.6, reviews: 248, mapsUrl: 'https://www.google.com/maps',
+      hours: true, description: true, photos: false, services: false,
+      consistent: true
+    };
+
+    const $ = id => document.getElementById(id);
+    const input = $('query'), button = $('submit'), errorBox = $('error');
+    let requestId = 0; // lets reset cancel a pending search
+
+    async function fetchProfile(query) {
+      if (!API_ENDPOINT) {
+        await new Promise(resolve => setTimeout(resolve, 900));
+        const missing = /not\s?found/i.test(query);
+        return { found: !missing, profile: missing ? null : DEMO_PROFILE };
+      }
+      const response = await fetch(`${API_ENDPOINT}?q=${encodeURIComponent(query)}`);
+      if (!response.ok) throw new Error(`Request failed: ${response.status}`);
+      return response.json();
+    }
+
+    function validate(value) {
+      if (!value) return 'Enter a business name or a Google Maps URL.';
+      if (value.length < 2) return 'Enter at least 2 characters.';
+      if (value.length > 500) return 'That entry is too long. Use a shorter name or link.';
+      const looksLikeUrl = /^(https?:\/\/|www\.)|^\S+\.[a-z]{2,}\//i.test(value);
+      const isMapsUrl = /^(https?:\/\/)?((www\.)?google\.[a-z.]{2,6}\/maps|maps\.google\.[a-z.]{2,6}(\/|\?|$)|maps\.app\.goo\.gl\/|goo\.gl\/maps\/)/i.test(value);
+      if (looksLikeUrl && !isMapsUrl) return 'This is not a Google Maps link. Paste a Maps URL or type the business name.';
+      return '';
+    }
+
+    function show(id) {
+      ['empty', 'loading', 'fail', 'results'].forEach(s => { $(s).hidden = s !== id; });
+    }
+
+    function setError(message) {
+      errorBox.textContent = message;
+      errorBox.hidden = !message;
+      input.setAttribute('aria-invalid', Boolean(message));
+    }
+
+    function setBusy(busy) {
+      button.disabled = busy;
+      button.querySelector('span').textContent = busy ? 'Checking…' : 'Check Profile';
+    }
+
+    const safeUrl = url => /^https?:\/\//i.test(url || '') ? url : '';
+
+    function element(tag, text) {
+      const node = document.createElement(tag);
+      node.textContent = text;
+      return node;
+    }
+
+    function render(p, query) {
+      const fields = ['name', 'category', 'address', 'phone', 'website', 'rating', 'reviews', 'hours', 'description', 'photos', 'services'];
+      const done = fields.filter(key => Boolean(p[key])).length;
+      const pct = Math.round(done / fields.length * 100);
+      const score = Math.round(pct * .5 + (p.rating || 0) / 5 * 30 + Math.min((p.reviews || 0) / 300, 1) * 20);
+
+      $('demoNote').textContent = API_ENDPOINT ? '' :
+        `Demo / sample information. You entered “${query}”, but no lookup was made. The details and insights below are examples only.`;
+      $('demoNote').hidden = Boolean(API_ENDPOINT);
+      $('score').textContent = score;
+      $('pct').textContent = `${pct}%`;
+      $('progress').value = pct;
+      $('brief').textContent = `${p.name}: ${p.category}. ${p.rating} stars from ${p.reviews} reviews. ${done} of ${fields.length} checks complete.`;
+
+      const rows = [['Business Name', p.name], ['Category', p.category], ['Address', p.address], ['Phone Number', p.phone], ['Website', p.website], ['Rating', p.rating && `★ ${p.rating} stars`], ['Review Count', p.reviews != null && `${p.reviews} reviews`]];
+      $('info').replaceChildren(...rows.map(([label, value]) => {
+        const row = document.createElement('div');
+        const detail = element('dd', value || 'Not provided');
+        if (label === 'Website' && safeUrl(value)) {
+          const link = element('a', value);
+          Object.assign(link, { href: value, target: '_blank', rel: 'noopener noreferrer' });
+          detail.replaceChildren(link);
+        }
+        row.append(element('dt', label), detail);
+        return row;
+      }));
+
+      const insights = [
+        [true, 'Business profile is visible', 'Profile is not confirmed visible', 'A visible listing can appear in Search and Maps.'],
+        [p.rating >= 4, `Good rating of ${p.rating} stars`, 'Rating has room to improve', 'Ratings shape a customer’s first impression.'],
+        [pct >= 90, 'Profile information is complete', 'Add photos, services or missing details', 'Completeness counts the 11 details checked by this tool.'],
+        [p.reviews >= 50, 'Healthy number of customer reviews', 'Ask more customers for reviews', 'Review count is one sign of engagement. Reply to reviews too.'],
+        [p.consistent, 'Business information is consistent', 'Check name, address and phone match', 'Use the same details on your website and directories.']
+      ];
+      $('insights').replaceChildren(...insights.map(([good, yes, no, why]) => {
+        const item = document.createElement('details');
+        item.className = good ? 'ok' : 'warn';
+        const title = document.createElement('summary');
+        title.title = why;
+        title.innerHTML = `<svg class="i" role="img" aria-label="${good ? 'Good' : 'Needs work'}"><use href="#${good ? 'check' : 'alert'}"/></svg>`;
+        title.append(element('span', good ? yes : no));
+        item.append(title, element('p', why));
+        return item;
+      }));
+
+      const maps = $('maps');
+      maps.hidden = !safeUrl(p.mapsUrl);
+      if (!maps.hidden) maps.href = p.mapsUrl;
+    }
+
+    function fail(title, text) {
+      $('failTitle').textContent = title;
+      $('failText').textContent = text;
+      show('fail');
+    }
+
+    $('form').addEventListener('submit', async event => {
+      event.preventDefault();
+      if (button.disabled) return;
+      const query = input.value.trim();
+      const message = validate(query);
+      setError(message);
+      if (message) return input.focus();
+
+      const id = ++requestId;
+      setBusy(true);
+      show('loading');
+      try {
+        const data = await fetchProfile(query);
+        if (id !== requestId) return;
+        if (data.found && data.profile) {
+          render(data.profile, query);
+          show('results');
+          $('results').focus({ preventScroll: true });
+          $('results').scrollIntoView({ block: 'start' });
+        } else {
+          fail('Profile Not Found', 'Check the spelling, add the city, or paste the Google Maps link.');
+        }
+      } catch (error) {
+        console.error(error);
+        if (id === requestId) fail('The check did not finish', 'Check your connection and try again.');
+      } finally {
+        if (id === requestId) setBusy(false);
+      }
+    });
+
+    input.addEventListener('input', () => setError(''));
+    document.querySelectorAll('[data-reset]').forEach(btn => btn.addEventListener('click', () => {
+      requestId++;
+      setBusy(false);
+      setError('');
+      input.value = '';
+      show('empty');
+      input.focus();
+    }));
+
+    $('menu').addEventListener('click', () => {
+      const open = $('header').classList.toggle('open');
+      $('menu').setAttribute('aria-expanded', open);
+    });
+  </script>
+</body>
+
+</html>
